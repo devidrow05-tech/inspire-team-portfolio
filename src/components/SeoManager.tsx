@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { portfolioApi } from '../lib/portfolio';
 
 function setMeta(name: string, content: string, property = false) {
   const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -19,6 +20,7 @@ export const SeoManager: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    let active = true;
     const pageKey = pathname === '/' ? 'home'
       : pathname.startsWith('/team') ? 'team'
       : pathname.startsWith('/about') ? 'about'
@@ -58,6 +60,26 @@ export const SeoManager: React.FC = () => {
       document.head.querySelector('link[rel="icon"]')?.remove();
     }
 
+    const projectSlug = pathname.startsWith('/projects/') ? pathname.split('/')[2] : '';
+    if (!privateRoute && projectSlug) {
+      portfolioApi.getProject(projectSlug).then((project) => {
+        if (!active || !project || !project.is_published) return;
+        const projectTitle = `${project.title} | ${config.site_name}`;
+        const projectDescription = project.short_description || project.full_description || description;
+        document.title = projectTitle;
+        setMeta('description', projectDescription);
+        setMeta('og:type', 'article', true);
+        setMeta('og:title', projectTitle, true);
+        setMeta('og:description', projectDescription, true);
+        setMeta('og:url', window.location.href, true);
+        setMeta('twitter:title', projectTitle);
+        setMeta('twitter:description', projectDescription);
+        if (project.cover_url) {
+          setMeta('og:image', project.cover_url, true);
+          setMeta('twitter:image', project.cover_url);
+        }
+      }).catch(() => undefined);
+    }
     setMeta('google-site-verification', !privateRoute ? config.google_search_console_code || '' : '');
 
     const measurementId = config.google_analytics_id?.trim();
@@ -78,6 +100,7 @@ export const SeoManager: React.FC = () => {
         document.head.appendChild(inline);
       }
     }
+    return () => { active = false; };
   }, [config, pathname]);
 
   return null;

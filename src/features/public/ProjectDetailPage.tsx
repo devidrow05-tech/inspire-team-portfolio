@@ -34,6 +34,7 @@ export const ProjectDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activeGalleryIndex, setActiveGalleryIndex] = useState<number | null>(null);
+  const [activeBannerIndex, setActiveBannerIndex] = useState(0);
   useEffect(() => {
     let active = true;
     if (!slug) { setLoading(false); return; }
@@ -55,6 +56,8 @@ export const ProjectDetailPage: React.FC = () => {
   const steps = project?.usage_steps || [];
   const gallery = (project?.gallery_urls || []).filter(url => Boolean(safeUrl(url)));
   const cover = project?.cover_url && safeUrl(project.cover_url) ? project.cover_url : null;
+  useEffect(()=>{setActiveBannerIndex(0);},[project?.id]);
+  useEffect(()=>{if(gallery.length<2)return;const timer=window.setInterval(()=>setActiveBannerIndex(index=>(index+1)%gallery.length),5000);return()=>window.clearInterval(timer);},[gallery.length]);
   if (loading) return <div className="max-w-5xl mx-auto px-4 py-24 text-center text-sm text-[var(--text-muted)]">Loading project showcase…</div>;
   if (!project) return <div className="max-w-4xl mx-auto px-4 py-24 text-center space-y-4"><h1 className="text-2xl font-bold text-[var(--text)]">Project Not Found</h1><p className="text-sm text-[var(--text-muted)]">{error || 'This project is not published or does not exist.'}</p><Link to="/team" className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-xs font-bold text-white"><ChevronLeft className="w-4 h-4"/>Back to Team</Link></div>;
   return <div className="pb-16">
@@ -80,6 +83,7 @@ export const ProjectDetailPage: React.FC = () => {
         </div>
       </div>
     </motion.header>
+    {gallery.length>0&&<section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8"><div className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-slate-950 shadow-2xl"><button type="button" onClick={()=>setActiveGalleryIndex(activeBannerIndex)} className="block w-full" aria-label="Open project banner in fullscreen"><img src={gallery[activeBannerIndex]} alt={project.title+' project banner '+(activeBannerIndex+1)} className="w-full aspect-[16/7] sm:aspect-[16/6] object-cover"/></button><div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-slate-950/95 to-transparent px-4 pb-4 pt-12 sm:px-6"><div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-teal-300">INSPIRE · PROJECT BANNERS</p><p className="mt-1 text-sm font-semibold text-white">{project.title} · {activeBannerIndex+1} / {gallery.length}</p></div><div className="flex items-center gap-2"><button type="button" onClick={()=>setActiveBannerIndex(index=>(index-1+gallery.length)%gallery.length)} className="rounded-full border border-white/25 bg-white/10 p-2.5 text-white hover:bg-white/20" aria-label="Previous banner"><ChevronLeft className="h-5 w-5"/></button><button type="button" onClick={()=>setActiveBannerIndex(index=>(index+1)%gallery.length)} className="rounded-full border border-white/25 bg-white/10 p-2.5 text-white hover:bg-white/20" aria-label="Next banner"><ChevronLeft className="h-5 w-5 rotate-180"/></button></div></div><div className="absolute right-4 top-4 flex gap-1.5">{gallery.map((_,index)=><button key={index} type="button" onClick={()=>setActiveBannerIndex(index)} aria-label={'Show banner '+(index+1)} className={'h-1.5 rounded-full transition-all '+(index===activeBannerIndex?'w-7 bg-white':'w-2 bg-white/50')}/>)}</div></div></section>}
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-7">
       <nav className="flex gap-2 overflow-x-auto pb-2">{[['overview','Overview'],['features','Features'],['guide','How to Use'],['technology','Technology'],['gallery','Gallery']].map(([id,label])=><a key={id} href={'#'+id} className="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-bold text-[var(--text)] hover:border-teal-500 hover:text-teal-600 transition">{label}</a>)}</nav>
       <section id="overview" className={sectionClass+' grid lg:grid-cols-[1.3fr_.7fr] gap-8'}>

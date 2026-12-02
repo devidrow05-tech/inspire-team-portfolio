@@ -29,6 +29,8 @@ export const AdminPortfolioProjectsPage: React.FC = () => {
   const [githubUrl,setGithubUrl]=useState('');
   const [cover,setCover]=useState<File|null>(null);
   const [coverUrl,setCoverUrl]=useState('');
+  const [coverPreview,setCoverPreview]=useState('');
+  useEffect(()=>{if(!cover){setCoverPreview('');return;}const url=URL.createObjectURL(cover);setCoverPreview(url);return()=>URL.revokeObjectURL(url);},[cover]);
   const [galleryFiles,setGalleryFiles]=useState<File[]>([]);
   const [galleryPreviews,setGalleryPreviews]=useState<string[]>([]);
   useEffect(()=>{const urls=galleryFiles.map(file=>URL.createObjectURL(file));setGalleryPreviews(urls);return()=>urls.forEach(url=>URL.revokeObjectURL(url));},[galleryFiles]);
@@ -59,7 +61,7 @@ export const AdminPortfolioProjectsPage: React.FC = () => {
         <label className={label}>Technologies<input value={technologies} onChange={e=>setTechnologies(e.target.value)} className={field} placeholder="React, TypeScript"/></label>
         <label className={label}>Live project URL<input type="url" value={projectUrl} onChange={e=>setProjectUrl(e.target.value)} className={field} placeholder="https://your-project.com"/></label>
         <label className={label}>GitHub repository URL<input type="url" value={githubUrl} onChange={e=>setGithubUrl(e.target.value)} className={field} placeholder="https://github.com/…"/></label>
-        <div className={label+' md:col-span-2'}><span>Project hero / cover image</span><input type="url" value={coverUrl} onChange={e=>setCoverUrl(e.target.value)} className={field} placeholder="Paste image URL (optional)"/><span className="mt-2 flex items-center gap-3 rounded-xl border border-dashed border-slate-700 p-3 text-slate-400"><ImagePlus className="w-5 h-5"/><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{setCover(e.target.files?.[0]||null);e.currentTarget.value='';}} className="text-xs"/><span className="text-[10px]">Upload JPG, PNG, WebP · max 5 MB. Upload replaces URL.</span></span>{(cover?URL.createObjectURL(cover):coverUrl)&&<img src={cover?URL.createObjectURL(cover):coverUrl} alt="Cover preview" className="mt-3 h-36 w-full max-w-sm rounded-xl border border-slate-700 object-cover"/>}</div>
+        <div className={label+' md:col-span-2'}><span>Project hero / cover image</span><input type="url" value={coverUrl} onChange={e=>setCoverUrl(e.target.value)} className={field} placeholder="Paste image URL (optional)"/><span className="mt-2 flex items-center gap-3 rounded-xl border border-dashed border-slate-700 p-3 text-slate-400"><ImagePlus className="w-5 h-5"/><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{setCover(e.target.files?.[0]||null);e.currentTarget.value='';}} className="text-xs"/><span className="text-[10px]">Upload JPG, PNG, WebP · max 5 MB. Upload replaces URL.</span></span>{(coverPreview||coverUrl)&&<img src={coverPreview||coverUrl} alt="Cover preview" className="mt-3 h-36 w-full max-w-sm rounded-xl border border-slate-700 object-cover"/>}</div>
       </div>
       <div className="border-t border-slate-800 pt-4 space-y-3"><h3 className="font-semibold text-white">Case Study Details</h3><div className="grid md:grid-cols-2 gap-3">
         <label className={label}>Project objectives<textarea value={objectives} onChange={e=>setObjectives(e.target.value)} rows={3} className={field} placeholder="What goals does this project achieve?"/></label>

@@ -380,3 +380,62 @@ html.dark .public-site :is(.bg-white,.bg-gray-50,.bg-slate-50,.bg-zinc-50,.bg-ne
   .public-site .inspire-orbit-two { right:-7rem; }
   .public-site .inspire-banner-code { display:none; }
 }
+
+
+/* INSPIRE calm background refresh: remove noisy moving textures and keep a clean, premium canvas. */
+.public-site {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(99,102,241,.045), transparent 34rem),
+    radial-gradient(ellipse at 92% 24%, rgba(20,184,166,.035), transparent 30rem),
+    var(--bg) !important;
+  background-attachment: scroll;
+}
+.public-site main {
+  background: transparent;
+}
+.public-site .inspire-hero {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 82%, var(--bg)) 0%, var(--bg) 100%) !important;
+}
+.public-site .inspire-hero::after,
+.public-site .inspire-hero-grid {
+  display: none !important;
+  animation: none !important;
+  background-image: none !important;
+}
+.public-site .inspire-hero-showcase {
+  box-shadow: 0 18px 48px rgba(15,23,42,.12), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.public-site .inspire-hero-showcase:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 54px rgba(15,23,42,.15), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.public-site .inspire-premium-banner {
+  background: linear-gradient(105deg, #111827 0%, #18213b 52%, #123238 100%) !important;
+}
+.public-site .inspire-premium-banner > [aria-hidden="true"] {
+  display: none;
+}
+.public-site .inspire-marquee-track {
+  animation: none !important;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  white-space: normal;
+  padding-block: .25rem;
+}
+.public-site .inspire-marquee-track > span {
+  font-size: .78rem;
+}
+.public-site .inspire-banner-orbit {
+  display: none;
+}
+@media (max-width: 640px) {
+  .public-site {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(99,102,241,.035), transparent 22rem),
+      var(--bg) !important;
+  }
+  .public-site .inspire-premium-banner { padding-block: 1.25rem; }
+  .public-site .inspire-marquee-track { gap: .75rem 1rem; }
+}

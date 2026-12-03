@@ -439,3 +439,199 @@ html.dark .public-site :is(.bg-white,.bg-gray-50,.bg-slate-50,.bg-zinc-50,.bg-ne
   .public-site .inspire-premium-banner { padding-block: 1.25rem; }
   .public-site .inspire-marquee-track { gap: .75rem 1rem; }
 }
+
+
+/* INSPIRE Premium Hybrid design system — presentation layer only. */
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #f0f2f8;
+  --border: #e2e6f0;
+  --text: #151a2d;
+  --text-muted: #58627a;
+  --primary: #7657f6;
+  --primary-contrast: #ffffff;
+  --secondary: #089eae;
+  --accent: #25c7d8;
+  --focus-ring: #7657f6;
+}
+html.dark {
+  --bg: #0c1020;
+  --surface: #141a2d;
+  --surface-2: #1b2440;
+  --border: #2a3552;
+  --text: #f3f5fb;
+  --text-muted: #a5afc5;
+  --primary: #9b87ff;
+  --primary-contrast: #111327;
+  --secondary: #38d5e2;
+  --accent: #5ee3ec;
+  --focus-ring: #a99aff;
+}
+html, body { scroll-behavior: smooth; }
+::selection { background: rgba(118,87,246,.22); color: inherit; }
+
+/* Public pages: polished light canvas, confident dark hero, restrained accents. */
+.public-site {
+  background-color: var(--bg) !important;
+  color: var(--text);
+}
+.public-site header {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  box-shadow: 0 8px 28px rgba(15,23,42,.035);
+}
+.public-site .inspire-hero {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(118,87,246,.10), transparent 38%),
+    radial-gradient(ellipse at 92% 82%, rgba(37,199,216,.09), transparent 36%),
+    linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%) !important;
+}
+.public-site .inspire-hero-showcase {
+  border: 1px solid rgba(167,139,250,.22);
+  background:
+    radial-gradient(ellipse at 4% 0%, rgba(118,87,246,.30), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(37,199,216,.20), transparent 48%),
+    linear-gradient(145deg,#101629 0%,#171d3b 56%,#0d3039 100%);
+  box-shadow: 0 24px 64px rgba(22,25,55,.18), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.public-site .inspire-hero-showcase:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 30px 72px rgba(22,25,55,.22), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.public-site .inspire-premium-banner,
+.public-site .inspire-projects-banner,
+.public-site .inspire-about-banner,
+.public-site .inspire-contact-banner {
+  border-color: rgba(167,139,250,.24);
+  box-shadow: 0 22px 58px rgba(15,23,42,.12), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.public-site .inspire-premium-banner {
+  background: linear-gradient(110deg,#101629 0%,#211b4c 52%,#0b3540 100%) !important;
+}
+.public-site .inspire-projects-banner {
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(37,199,216,.22),transparent 36%),
+    linear-gradient(112deg,#101629 0%,#211b4c 55%,#0b3540 100%);
+}
+.public-site .inspire-about-banner {
+  background:
+    radial-gradient(ellipse at 90% 12%,rgba(37,199,216,.17),transparent 36%),
+    linear-gradient(130deg,#12182d 0%,#20204a 58%,#10343a 100%);
+}
+.public-site .inspire-contact-banner {
+  background:
+    radial-gradient(ellipse at 8% 50%,rgba(118,87,246,.30),transparent 40%),
+    linear-gradient(110deg,#101629 0%,#211b4c 55%,#0b3540 100%);
+}
+.public-site .inspire-banner-gradient {
+  background: linear-gradient(90deg,#b9a8ff 0%,#66e4ed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.public-site main .rounded-2xl.border,
+.public-site main .rounded-3xl.border {
+  border-color: var(--border);
+  box-shadow: 0 5px 20px rgba(15,23,42,.035);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+.public-site main .rounded-2xl.border:hover,
+.public-site main .rounded-3xl.border:hover {
+  border-color: rgba(118,87,246,.38);
+  box-shadow: 0 16px 38px rgba(50,42,110,.09);
+}
+.public-site a:focus-visible,
+.public-site button:focus-visible,
+.admin-app-shell a:focus-visible,
+.admin-app-shell button:focus-visible {
+  outline: 3px solid rgba(118,87,246,.45);
+  outline-offset: 3px;
+}
+html.dark .public-site {
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(118,87,246,.08),transparent 34rem),
+    radial-gradient(ellipse at 92% 24%,rgba(37,199,216,.055),transparent 30rem),
+    var(--bg) !important;
+}
+html.dark .public-site main .rounded-2xl.border,
+html.dark .public-site main .rounded-3xl.border {
+  box-shadow: 0 8px 26px rgba(0,0,0,.12);
+}
+
+/* Admin: midnight navigation chrome with a calmer, bright working canvas. */
+body:has(.admin-app-shell) { background: #0c1020 !important; }
+body:has(.admin-app-shell) #root,
+.admin-app-shell { background: #0c1020 !important; }
+.admin-app-shell > aside,
+.admin-app-shell > div > header,
+.admin-app-shell .fixed .relative.w-64 {
+  background: #11172b !important;
+  border-color: #27314d !important;
+}
+.admin-app-shell > div.flex,
+.admin-app-shell > div.flex > main {
+  background: #f5f7fc !important;
+}
+.admin-app-shell > div.flex > header {
+  background: rgba(255,255,255,.94) !important;
+  border-color: #e3e7f0 !important;
+  box-shadow: 0 4px 18px rgba(15,23,42,.035);
+}
+.admin-app-shell > div.flex > header :is(.text-white,.text-slate-100,.text-slate-200,.text-slate-300) {
+  color: #26304a !important;
+}
+.admin-app-shell > div.flex > header :is(.border-slate-700,.border-slate-800) {
+  border-color: #dfe4ef !important;
+}
+.admin-app-shell > div.flex > header :is(.bg-slate-800,.bg-slate-700) {
+  background: #eef1f8 !important;
+}
+.admin-app-shell > div.flex > header .text-slate-400,
+.admin-app-shell > div.flex > header .text-slate-300 { color: #66718a !important; }
+.admin-app-shell > div.flex > main {
+  color: #182139;
+  color-scheme: light;
+}
+.admin-app-shell > div.flex > main :is(.text-white,.text-slate-50,.text-slate-100,.text-slate-200) {
+  color: #182139 !important;
+}
+.admin-app-shell > div.flex > main :is(.text-slate-300,.text-slate-400) {
+  color: #64708a !important;
+}
+.admin-app-shell > div.flex > main :is(.bg-slate-950,.bg-slate-900,.bg-slate-800,.bg-gray-950,.bg-gray-900) {
+  background-color: #ffffff !important;
+  color: #182139 !important;
+  border-color: #e2e7f0 !important;
+}
+.admin-app-shell > div.flex > main :is(.border-slate-700,.border-slate-800,.border-slate-600) {
+  border-color: #e2e7f0 !important;
+}
+.admin-app-shell > div.flex > main :is(input,textarea,select) {
+  background-color: #ffffff;
+  color: #182139;
+  border-color: #d9dfeb;
+}
+.admin-app-shell > div.flex > main :is(input,textarea,select)::placeholder {
+  color: #8993a8;
+}
+.admin-app-shell > div.flex > main :is(.bg-indigo-600,.bg-indigo-700) {
+  background-color: #7657f6 !important;
+}
+.admin-app-shell > div.flex > main :is(.text-indigo-400,.text-indigo-300) {
+  color: #6849e8 !important;
+}
+.admin-app-shell > div.flex > main :is(.bg-teal-600,.bg-teal-700) {
+  background-color: #089eae !important;
+}
+.admin-app-shell > div.flex > main table { color: #26304a; }
+.admin-app-shell > div.flex > main :is(th,td) { border-color: #e5e9f1; }
+@media (max-width: 767px) {
+  .public-site .inspire-hero-showcase { border-radius: 1.25rem; }
+  .admin-app-shell > div.flex > main { padding: .875rem; }
+  .admin-app-shell > div.flex > header { padding-inline: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto; }
+  .public-site main .rounded-2xl.border,
+  .public-site main .rounded-3xl.border,
+  .public-site .inspire-hero-showcase { transition: none !important; }
+}

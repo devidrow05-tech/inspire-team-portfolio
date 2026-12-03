@@ -635,3 +635,94 @@ body:has(.admin-app-shell) #root,
   .public-site main .rounded-3xl.border,
   .public-site .inspire-hero-showcase { transition: none !important; }
 }
+
+
+/* Premium Hybrid — high-visibility page-level treatment. */
+.public-site .inspire-hero {
+  --text: #f8faff;
+  --text-muted: #c5cee2;
+  --surface: #171d35;
+  --surface-2: #222b4a;
+  --border: rgba(174, 161, 255, .24);
+  color: #f8faff !important;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(118,87,246,.34), transparent 38%),
+    radial-gradient(ellipse at 88% 84%, rgba(37,199,216,.20), transparent 34%),
+    linear-gradient(125deg,#0b1020 0%,#171b3b 56%,#0b2935 100%) !important;
+  border-bottom: 1px solid rgba(174,161,255,.22) !important;
+}
+.public-site .inspire-hero :is(h1,h2,h3,p) { color: inherit; }
+.public-site .inspire-hero [class*="text-teal-700"] { color: #78e7e9 !important; }
+.public-site .inspire-hero [class*="text-slate-"] { color: #c5cee2 !important; }
+.public-site .inspire-hero .inspire-hero-showcase {
+  border: 1px solid rgba(174,161,255,.32) !important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(118,87,246,.34),transparent 48%),
+    radial-gradient(ellipse at 100% 100%,rgba(37,199,216,.24),transparent 46%),
+    linear-gradient(145deg,#171d38 0%,#211d4a 58%,#0d3440 100%) !important;
+}
+.public-site .inspire-hero a > button,
+.public-site .inspire-hero button.bg-indigo-600 {
+  background: linear-gradient(110deg,#7657f6,#5c6df4) !important;
+  box-shadow: 0 12px 28px rgba(118,87,246,.30) !important;
+}
+.public-site .inspire-hero a > button:hover,
+.public-site .inspire-hero button.bg-indigo-600:hover {
+  filter: brightness(1.1);
+}
+.public-site .inspire-section-banner {
+  border: 1px solid rgba(151,137,255,.28) !important;
+  box-shadow: 0 22px 58px rgba(20,24,55,.14), inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+.public-site .inspire-projects-banner,
+.public-site .inspire-about-banner,
+.public-site .inspire-contact-banner {
+  color: #f8faff !important;
+}
+.public-site .inspire-projects-banner :is(h1,h2,h3,p,span),
+.public-site .inspire-contact-banner :is(h1,h2,h3,p,span) {
+  color: #f8faff;
+}
+.public-site .inspire-about-banner :is(h1,h2,h3,p,span) {
+  color: #f8faff;
+}
+.public-site main .rounded-2xl.border,
+.public-site main .rounded-3xl.border {
+  border-color: color-mix(in srgb, var(--primary) 17%, var(--border)) !important;
+  box-shadow: 0 10px 28px rgba(31,37,76,.055) !important;
+}
+.public-site main .rounded-2xl.border:hover,
+.public-site main .rounded-3xl.border:hover {
+  transform: translateY(-4px);
+  border-color: rgba(118,87,246,.52) !important;
+  box-shadow: 0 20px 42px rgba(75,58,160,.13) !important;
+}
+.public-site header {
+  border-bottom: 1px solid rgba(118,87,246,.13) !important;
+  box-shadow: 0 8px 26px rgba(20,24,55,.055) !important;
+}
+.admin-app-shell > div.flex > main {
+  background:
+    radial-gradient(ellipse at 95% 0%,rgba(118,87,246,.055),transparent 30rem),
+    #f5f7fc !important;
+}
+.admin-app-shell > div.flex > main > * {
+  color: #182139;
+}
+.admin-app-shell > div.flex > main :is(.rounded-xl.border,.rounded-2xl.border,.rounded-3xl.border) {
+  border-color: #e0e5ef !important;
+  box-shadow: 0 8px 24px rgba(22,32,65,.045);
+}
+.admin-app-shell > div.flex > main :is(button.bg-indigo-600,a.bg-indigo-600) {
+  background: linear-gradient(110deg,#7657f6,#5c6df4) !important;
+}
+@media (max-width: 767px) {
+  .public-site .inspire-hero {
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(118,87,246,.28),transparent 24rem),
+      linear-gradient(155deg,#0b1020 0%,#171b3b 62%,#0b2935 100%) !important;
+  }
+  .public-site .inspire-hero .relative.z-10.mx-auto.grid {
+    gap: 2rem;
+  }
+}

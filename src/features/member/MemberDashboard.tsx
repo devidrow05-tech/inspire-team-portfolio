@@ -14,7 +14,6 @@ import {
   FolderGit2,
   FileStack,
   AlertCircle,
-  PlusCircle,
   Clock,
   CheckCircle2,
 } from 'lucide-react';
@@ -45,7 +44,7 @@ export const MemberDashboard: React.FC = () => {
             Welcome to your workspace
           </h1>
           <p className="text-xs text-[var(--text-muted)] mt-1">
-            Track your assigned deliverables, upload working drafts, and access the client-side Image-to-PDF tool.
+            Track your assigned work and use the built-in Image-to-PDF tool. Portfolio publishing is managed by the INSPIRE admin.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -56,14 +55,6 @@ export const MemberDashboard: React.FC = () => {
           >
             <FileStack className="w-4 h-4" />
             <span>Open PDF Tool</span>
-          </AnimatedButton>
-          <AnimatedButton
-            type="button"
-            onClick={() => navigate('/member/projects/new')}
-            className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition"
-          >
-            <PlusCircle className="w-4 h-4" />
-            <span>New Project Draft</span>
           </AnimatedButton>
         </div>
       </RevealSection>

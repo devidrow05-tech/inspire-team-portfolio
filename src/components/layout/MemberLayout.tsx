@@ -26,7 +26,7 @@ import {
 
 export const MemberLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { lang, setLang, theme, setTheme } = useApp();
-  const { logout, role, authLoading } = useAuth();
+  const { logout, role, authLoading, currentUser } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -145,11 +145,11 @@ export const MemberLayout: React.FC<{ children: React.ReactNode }> = ({ children
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 truncate">
               <div className="w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400 font-bold flex items-center justify-center text-xs">
-                HF
+                {(currentUser?.full_name || currentUser?.email || 'Member').split(/\\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase()}
               </div>
               <div className="truncate">
-                <div className="text-xs font-semibold truncate text-[var(--text)]">Team Member</div>
-                <div className="text-[10px] text-[var(--text-muted)] truncate">Team Member (Full-Stack)</div>
+                <div className="text-xs font-semibold truncate text-[var(--text)]">{currentUser?.full_name || 'Team Member'}</div>
+                <div className="text-[10px] text-[var(--text-muted)] truncate">{currentUser?.email || 'Authenticated member'}</div>
               </div>
             </div>
             <AnimatedButton

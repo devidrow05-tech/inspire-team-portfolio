@@ -41,7 +41,6 @@ import { AdminPortfolioProjectsPage } from './features/admin/AdminPortfolioProje
 
 // Member Pages
 import { MemberDashboard } from './features/member/MemberDashboard';
-import { CreateProjectPage } from './features/member/CreateProjectPage';
 import { ImageToPdfTool } from './features/pdf-tool/ImageToPdfTool';
 
 function NotFoundPage() {

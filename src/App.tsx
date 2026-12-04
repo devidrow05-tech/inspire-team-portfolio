@@ -299,30 +299,10 @@ function AnimatedRoutes() {
             </MemberLayout>
           }
         />
-        <Route
-          path="/member/projects/new"
-          element={
-            <MemberLayout>
-              <CreateProjectPage />
-            </MemberLayout>
-          }
-        />
-        <Route
-          path="/member/projects/:id"
-          element={
-            <MemberLayout>
-              <CreateProjectPage />
-            </MemberLayout>
-          }
-        />
-        <Route
-          path="/member/projects/:id/edit"
-          element={
-            <MemberLayout>
-              <CreateProjectPage />
-            </MemberLayout>
-          }
-        />
+        {/* Project creation and editing are admin-only. Keep legacy member URLs safely read-only. */}
+        <Route path="/member/projects/new" element={<Navigate to="/member/projects" replace />} />
+        <Route path="/member/projects/:id" element={<Navigate to="/member/projects" replace />} />
+        <Route path="/member/projects/:id/edit" element={<Navigate to="/member/projects" replace />} />
         <Route
           path="/member/tools/image-to-pdf"
           element={

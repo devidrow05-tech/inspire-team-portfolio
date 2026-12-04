@@ -8,7 +8,11 @@ interface AdminGuardProps {
 }
 
 export const AdminGuard: React.FC<AdminGuardProps> = ({ children }) => {
-  const { role } = useAuth();
+  const { role, authLoading } = useAuth();
+
+  if (authLoading) {
+    return <div className="min-h-screen flex items-center justify-center bg-slate-950 text-sm text-slate-300">Checking secure admin session…</div>;
+  }
 
   // If visitor attempts to access /admin directly without session -> Show secure login card ONLY
   if (role !== 'admin') {

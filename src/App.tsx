@@ -318,7 +318,7 @@ function AnimatedRoutes() {
               <div className="space-y-4">
                 <h1 className="text-2xl font-bold text-[var(--text)]">Submission History & Reviews</h1>
                 <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--text-muted)]">
-                  Lumina Analytics: Approved & Published · Nova AI: Submitted under review.
+                  Project publishing and review status are managed by the INSPIRE admin. Your project history will appear here when it is connected to your member profile.
                 </div>
               </div>
             </MemberLayout>
@@ -341,8 +341,8 @@ function AnimatedRoutes() {
             <MemberLayout>
               <div className="space-y-4">
                 <h1 className="text-2xl font-bold text-[var(--text)]">My Notifications</h1>
-                <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs">
-                  Admin requested typography adjustments on "EcoMarket Mobile UI Kit"
+                <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text-muted)]">
+                  No live notifications are connected to this workspace yet.
                 </div>
               </div>
             </MemberLayout>
@@ -355,8 +355,9 @@ function AnimatedRoutes() {
               <div className="space-y-4">
                 <h1 className="text-2xl font-bold text-[var(--text)]">Member Account Settings</h1>
                 <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-xs space-y-2">
-                  <div>Email: <strong>hamza.dev@inspireacademy.edu</strong></div>
-                  <div>Role: <strong>Member</strong></div>
+                  <div>Your account identity is taken from your secure sign-in session.</div>
+                  <div>Role: <strong>Team Member</strong></div>
+                  <div className="text-[var(--text-muted)]">For account changes, contact the INSPIRE admin.</div>
                 </div>
               </div>
             </MemberLayout>

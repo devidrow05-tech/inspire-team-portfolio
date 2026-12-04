@@ -145,7 +145,7 @@ export const MemberLayout: React.FC<{ children: React.ReactNode }> = ({ children
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 truncate">
               <div className="w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400 font-bold flex items-center justify-center text-xs">
-                {(currentUser?.full_name || currentUser?.email || 'Member').split(/\\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase()}
+                {(currentUser?.full_name || currentUser?.email || 'Member').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase()}
               </div>
               <div className="truncate">
                 <div className="text-xs font-semibold truncate text-[var(--text)]">{currentUser?.full_name || 'Team Member'}</div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { Link, NavLink, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
@@ -26,10 +26,18 @@ import {
 
 export const MemberLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { lang, setLang, theme, setTheme } = useApp();
-  const { logout } = useAuth();
+  const { logout, role, authLoading } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+
+  if (authLoading) {
+    return <div className="min-h-screen flex items-center justify-center bg-[var(--bg)] text-sm text-[var(--text-muted)]">Checking secure member session…</div>;
+  }
+
+  if (role !== 'member') {
+    return <Navigate to="/member/login" replace state={{ from: location.pathname }} />;
+  }
 
   const handleBack = () => {
     if (window.history.length > 1 && location.key !== 'default') navigate(-1);

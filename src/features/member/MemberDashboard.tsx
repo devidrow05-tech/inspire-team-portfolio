@@ -186,7 +186,7 @@ export const MemberDashboard: React.FC = () => {
           <div className="space-y-3">
             {myProjects.length === 0 && (
               <p className="text-xs text-[var(--text-muted)]">
-                No projects yet. Create your first project to get started.
+                No projects have been assigned to your profile yet. Project creation and publishing are managed by the INSPIRE admin.
               </p>
             )}
             {myProjects.map((proj) => (
@@ -203,12 +203,7 @@ export const MemberDashboard: React.FC = () => {
                   </div>
                   <div className="text-[10px] text-[var(--text-muted)]">Slug: {proj.slug}</div>
                 </div>
-                <Link
-                  to={`/member/projects/${proj.id}`}
-                  className="shrink-0 text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
-                >
-                  Manage
-                </Link>
+                <span className="shrink-0 text-[10px] text-[var(--text-muted)]">Admin managed</span>
               </AnimatedCard>
             ))}
           </div>

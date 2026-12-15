@@ -108,7 +108,7 @@ export const workspaceApi = {
     }
     return assignment;
   },
-  updateMemberProgress: (id: string, input: { status: string; progress: number; blocked_reason: string | null; submission_note: string | null }) =>
+  updateAssignmentMemberAdmin: (id: string, input: { status: string; progress: number; admin_feedback: string | null }) => request<AssignmentMemberRow[]>(\n    'assignment_members', `?id=eq.\${encodeURIComponent(id)}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(input) },\n  ),\n  updateMemberProgress: (id: string, input: { status: string; progress: number; blocked_reason: string | null; submission_note: string | null }) =>
     request<AssignmentMemberRow[]>('assignment_members', `?id=eq.${encodeURIComponent(id)}`, {
       method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(input),
     }),

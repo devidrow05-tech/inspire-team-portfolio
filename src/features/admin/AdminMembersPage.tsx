@@ -33,8 +33,9 @@ export const AdminMembersPage: React.FC = () => {
     setLoading(true);
     setError('');
     try {
-      const rows = await portfolioApi.listMembers();
+      const [rows, links] = await Promise.all([portfolioApi.listMembers(), workspaceApi.listMemberAccountLinks()]);
       setMembers(rows);
+      setAccountLinks(links);
       setPhotoUrlDrafts(Object.fromEntries(rows.map((member) => [member.id, member.avatar_url || ''])));
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to load team members.'); }
     finally { setLoading(false); }

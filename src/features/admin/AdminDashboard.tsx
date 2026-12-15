@@ -45,6 +45,8 @@ export const AdminDashboard: React.FC = () => {
     { label: 'Manage Team Branding', description: 'Logo, colors and visual identity', href: '/admin/branding', icon: Palette },
     { label: 'SEO Settings', description: 'Search titles and descriptions', href: '/admin/seo', icon: Search },
     { label: 'Website Settings', description: 'Privacy, terms and maintenance controls', href: '/admin/settings', icon: Settings },
+    { label: 'Team Assignments', description: 'Create work, assign members and review progress', href: '/admin/assignments', icon: FolderKanban },
+    { label: 'Workspace Analytics', description: 'Track completion, active work and overdue tasks', href: '/admin/analytics', icon: Search },
   ];
 
   return (

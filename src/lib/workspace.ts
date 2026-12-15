@@ -55,7 +55,7 @@ export interface AssignmentMemberRow {
   assignment?: AssignmentRow;
   team_members?: { display_name: string } | null;
 }
-export interface WorkspaceNotification {
+export interface MemberAccountLink { member_id: string; auth_user_id: string; linked_at: string; }\nexport interface WorkspaceNotification {
   id: string;
   recipient_id: string;
   type: string;
@@ -80,7 +80,7 @@ export interface ActivityLog {
 }
 
 export const workspaceApi = {
-  listMembers: () => request<WorkspaceMember[]>('team_members', '?select=id,display_name,title,is_published&order=display_name.asc'),
+  listMembers: () => request<WorkspaceMember[]>('team_members', '?select=id,display_name,title,is_published&order=display_name.asc'),\n  listMemberAccountLinks: () => request<MemberAccountLink[]>('member_accounts', '?select=member_id,auth_user_id,linked_at'),
   listAssignments: () => request<AssignmentRow[]>('assignments', '?select=*&deleted_at=is.null&order=created_at.desc'),
   listAssignmentMembers: () => request<AssignmentMemberRow[]>('assignment_members', '?select=*,team_members(display_name)&order=updated_at.desc'),
   listMyAssignments: () => request<AssignmentMemberRow[]>('assignment_members', '?select=*,assignment:assignments(id,title,description,instructions,priority,start_date,due_date,estimated_hours,created_at)&order=updated_at.desc'),

@@ -51,7 +51,7 @@ export const MemberLayout: React.FC<{ children: React.ReactNode }> = ({ children
 
   const memberNav = [
     { label: 'My Dashboard', path: '/member', icon: LayoutDashboard },
-    { label: 'My Assignments', path: '/member/assignments', icon: Briefcase, badge: '2' },
+    { label: 'My Assignments', path: '/member/assignments', icon: Briefcase },
     { label: 'My Projects', path: '/member/projects', icon: FolderGit2 },
     { label: 'Image-to-PDF Engine', path: '/member/tools/image-to-pdf', icon: FileStack, highlight: true },
     { label: 'Submissions & Feedback', path: '/member/submissions', icon: FileText },

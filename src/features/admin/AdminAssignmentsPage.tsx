@@ -30,7 +30,13 @@ export const AdminAssignmentsPage: React.FC = () => {
       ]);
       setMembers(memberRows); setAssignments(assignmentRows); setAssignmentMembers(memberRowsForAssignments);
       setLinkedMemberIds(links.map(link => link.member_id));
-      setReviewDrafts(Object.fromEntries(memberRowsForAssignments.map(row => [row.id, { status: row.status, progress: row.progress, feedback: row.admin_feedback || '' }])));
+      setReviewDrafts(current => {
+        const merged = { ...current };
+        memberRowsForAssignments.forEach(row => {
+          if (!merged[row.id]) merged[row.id] = { status: row.status, progress: row.progress, feedback: row.admin_feedback || '' };
+        });
+        return merged;
+      });
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to load assignments.'); }
     finally { setLoading(false); }
   }, []);

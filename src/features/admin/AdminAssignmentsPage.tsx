@@ -3,7 +3,8 @@ import { CalendarClock, Loader2, Plus, RefreshCw, Users } from 'lucide-react';
 import { workspaceApi, type AssignmentRow, type AssignmentMemberRow, type WorkspaceMember } from '../../lib/workspace';
 
 export const AdminAssignmentsPage: React.FC = () => {
-  const [members, setMembers] = useState<WorkspaceMember[]>([]);\n  const [linkedMemberIds, setLinkedMemberIds] = useState<string[]>([]);
+  const [members, setMembers] = useState<WorkspaceMember[]>([]);
+  const [linkedMemberIds, setLinkedMemberIds] = useState<string[]>([]);
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
   const [assignmentMembers, setAssignmentMembers] = useState<AssignmentMemberRow[]>([]);
   const [reviewDrafts, setReviewDrafts] = useState<Record<string, { status: string; progress: number; feedback: string }>>({});
@@ -52,7 +53,9 @@ export const AdminAssignmentsPage: React.FC = () => {
       });
       setTitle(''); setDescription(''); setInstructions(''); setPriority('medium');
       setStartDate(''); setDueDate(''); setHours(''); setSelected([]);
-      setSuccess(selected.some(id => !linkedMemberIds.includes(id))\n        ? 'Assignment created. Linked members were notified; profiles without a login will receive assignment alerts after their account is linked.'\n        : 'Assignment created and assigned. Member notifications have been sent.');
+      setSuccess(selected.some(id => !linkedMemberIds.includes(id))
+        ? 'Assignment created. Linked members were notified; profiles without a login will receive assignment alerts after their account is linked.'
+        : 'Assignment created and assigned. Member notifications have been sent.');
       await load();
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to create assignment.'); }
     finally { setSaving(false); }

@@ -38,9 +38,14 @@ import { AdminSEO } from './features/admin/AdminSEO';
 import { AdminSettings } from './features/admin/AdminSettings';
 import { AdminMembersPage } from './features/admin/AdminMembersPage';
 import { AdminPortfolioProjectsPage } from './features/admin/AdminPortfolioProjectsPage';
+import { AdminAssignmentsPage } from './features/admin/AdminAssignmentsPage';
+import { AdminActivityPage } from './features/admin/AdminActivityPage';
+import { AdminAnalyticsPage } from './features/admin/AdminAnalyticsPage';
 
 // Member Pages
 import { MemberDashboard } from './features/member/MemberDashboard';
+import { MemberAssignmentsPage } from './features/member/MemberAssignmentsPage';
+import { MemberNotificationsPage } from './features/member/MemberNotificationsPage';
 import { ImageToPdfTool } from './features/pdf-tool/ImageToPdfTool';
 
 function NotFoundPage() {
@@ -257,14 +262,14 @@ function AnimatedRoutes() {
         <Route path="/admin/projects/published" element={<Navigate to="/admin/projects" replace />} />
         <Route path="/admin/content" element={<Navigate to="/admin/website" replace />} />
         {/* Removed unfinished demo-only admin sections */}
-        <Route path="/admin/assignments" element={<Navigate to="/admin" replace />} />
-        <Route path="/admin/activity" element={<Navigate to="/admin" replace />} />
-        <Route path="/admin/logs" element={<Navigate to="/admin" replace />} />
+        <Route path="/admin/assignments" element={<AdminGuard><AdminAssignmentsPage /></AdminGuard>} />
+        <Route path="/admin/activity" element={<AdminGuard><AdminActivityPage /></AdminGuard>} />
+        <Route path="/admin/logs" element={<Navigate to="/admin/activity" replace />} />
         <Route path="/admin/files" element={<Navigate to="/admin" replace />} />
         <Route path="/admin/categories" element={<Navigate to="/admin" replace />} />
         <Route path="/admin/tags" element={<Navigate to="/admin" replace />} />
         <Route path="/admin/notifications" element={<Navigate to="/admin/messages" replace />} />
-        <Route path="/admin/analytics" element={<Navigate to="/admin" replace />} />
+        <Route path="/admin/analytics" element={<AdminGuard><AdminAnalyticsPage /></AdminGuard>} />
 
         {/* Member Portal Routes */}
         <Route
@@ -275,19 +280,7 @@ function AnimatedRoutes() {
             </MemberLayout>
           }
         />
-        <Route
-          path="/member/assignments"
-          element={
-            <MemberLayout>
-              <div className="space-y-4">
-                <h1 className="text-2xl font-bold text-[var(--text)]">My Assigned Deliverables</h1>
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-xs text-[var(--text-muted)] leading-relaxed">
-                  The live assignment module is not enabled yet. No sample or placeholder tasks are displayed. Once the admin assignment workflow is connected, your assigned work and due dates will appear here.
-                </div>
-              </div>
-            </MemberLayout>
-          }
-        />
+        <Route path="/member/assignments" element={<MemberLayout><MemberAssignmentsPage /></MemberLayout>} />
         <Route
           path="/member/projects"
           element={
@@ -337,19 +330,7 @@ function AnimatedRoutes() {
             </MemberLayout>
           }
         />
-        <Route
-          path="/member/notifications"
-          element={
-            <MemberLayout>
-              <div className="space-y-4">
-                <h1 className="text-2xl font-bold text-[var(--text)]">My Notifications</h1>
-                <div className="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text-muted)]">
-                  No live notifications are connected to this workspace yet.
-                </div>
-              </div>
-            </MemberLayout>
-          }
-        />
+        <Route path="/member/notifications" element={<MemberLayout><MemberNotificationsPage /></MemberLayout>} />
         <Route
           path="/member/settings"
           element={

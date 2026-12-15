@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { CalendarClock, Loader2, Plus, RefreshCw, Users } from 'lucide-react';
-import { workspaceApi, type AssignmentRow, type AssignmentMemberRow, type WorkspaceMember } from '../../lib/workspace';
+import { subscribeToTableChanges, workspaceApi, type AssignmentRow, type AssignmentMemberRow, type WorkspaceMember } from '../../lib/workspace';
 
 export const AdminAssignmentsPage: React.FC = () => {
   const [members, setMembers] = useState<WorkspaceMember[]>([]);
@@ -38,8 +38,10 @@ export const AdminAssignmentsPage: React.FC = () => {
   useEffect(() => { void load(); }, [load]);
   useEffect(() => {
     const refresh = () => { void load(); };
-    const timer = window.setInterval(refresh, 20000);
-    return () => window.clearInterval(timer);
+    const stopAssignments = subscribeToTableChanges('assignments', undefined, refresh);
+    const stopProgress = subscribeToTableChanges('assignment_members', undefined, refresh);
+    const timer = window.setInterval(refresh, 30000);
+    return () => { stopAssignments?.(); stopProgress?.(); window.clearInterval(timer); };
   }, [load]);
 
   const create = async (event: React.FormEvent) => {

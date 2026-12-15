@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Loader2, Plus, RefreshCw, Users, Eye, EyeOff, ImagePlus, UserRound, Link as LinkIcon } from 'lucide-react';
-import { portfolioApi, type TeamMember } from '../../lib/portfolio';
+import { portfolioApi, type TeamMember } from '../../lib/portfolio';\nimport { workspaceApi, type MemberAccountLink } from '../../lib/workspace';
 
 const slugify = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const validImageUrl = (value: string) => {
@@ -9,7 +9,7 @@ const validImageUrl = (value: string) => {
 };
 
 export const AdminMembersPage: React.FC = () => {
-  const [members, setMembers] = useState<TeamMember[]>([]);
+  const [members, setMembers] = useState<TeamMember[]>([]);\n  const [accountLinks, setAccountLinks] = useState<MemberAccountLink[]>([]);\n  const [accountEmails, setAccountEmails] = useState<Record<string, string>>({});\n  const [linkingMemberId, setLinkingMemberId] = useState('');
   const [name, setName] = useState('');
   const [title, setTitle] = useState('');
   const [bio, setBio] = useState('');
@@ -157,6 +157,22 @@ export const AdminMembersPage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row gap-2">
                   <label className="relative min-w-0 flex-1"><span className="sr-only">Image URL for {member.display_name}</span><LinkIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"/><input type="url" value={photoUrlDrafts[member.id] ?? ''} onChange={(e) => setPhotoUrlDrafts((current) => ({ ...current, [member.id]: e.target.value }))} className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-xs text-white" placeholder="https://example.com/member-photo.jpg"/></label>
                   <button type="button" disabled={savingUrlMemberId === member.id} onClick={() => void saveMemberPhotoUrl(member)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-50">{savingUrlMemberId === member.id ? <Loader2 className="h-4 w-4 animate-spin"/> : <LinkIcon className="h-4 w-4"/>} Save Image URL</button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 rounded-xl border border-slate-800 bg-slate-950 p-3">
+                  <div className="min-w-0">
+                    <label className="block text-[10px] font-semibold text-slate-300">Member login email</label>
+                    <input type="email" value={accountEmails[member.id] ?? ''} onChange={(e) => setAccountEmails(current => ({ ...current, [member.id]: e.target.value }))} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-2.5 text-xs text-white" placeholder="Existing Supabase Auth account email"/>
+                    <p className="mt-1 text-[10px] text-slate-500">{accountLinks.some(link => link.member_id === member.id) ? 'Login is linked to this profile.' : 'Create/invite this email in Supabase Auth first, then link it here.'}</p>
+                  </div>
+                  <button type="button" disabled={linkingMemberId === member.id || !accountEmails[member.id]?.trim()} onClick={async () => {
+                    setLinkingMemberId(member.id); setError(''); setSuccess('');
+                    try {
+                      await workspaceApi.linkMemberAccount(member.id, accountEmails[member.id]);
+                      setSuccess(`Login linked to ${member.display_name}. The user can now sign in as a team member.`);
+                      await load();
+                    } catch (err) { setError(err instanceof Error ? err.message : 'Unable to link member login.'); }
+                    finally { setLinkingMemberId(''); }
+                  }} className="inline-flex items-center justify-center gap-2 self-end rounded-lg bg-indigo-600 px-3 py-2.5 text-xs font-bold text-white disabled:opacity-50">{linkingMemberId === member.id ? <Loader2 className="h-4 w-4 animate-spin"/> : <UserRound className="h-4 w-4"/>} Link Login</button>
                 </div>
               </div>
             ))}

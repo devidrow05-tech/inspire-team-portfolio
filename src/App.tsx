@@ -281,7 +281,9 @@ function AnimatedRoutes() {
             <MemberLayout>
               <div className="space-y-4">
                 <h1 className="text-2xl font-bold text-[var(--text)]">My Assigned Deliverables</h1>
-                <MemberDashboard />
+                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-xs text-[var(--text-muted)] leading-relaxed">
+                  The live assignment module is not enabled yet. No sample or placeholder tasks are displayed. Once the admin assignment workflow is connected, your assigned work and due dates will appear here.
+                </div>
               </div>
             </MemberLayout>
           }

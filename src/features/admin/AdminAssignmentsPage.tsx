@@ -25,10 +25,11 @@ export const AdminAssignmentsPage: React.FC = () => {
   const load = useCallback(async () => {
     setLoading(true); setError('');
     try {
-      const [memberRows, assignmentRows, memberRowsForAssignments] = await Promise.all([
-        workspaceApi.listMembers(), workspaceApi.listAssignments(), workspaceApi.listAssignmentMembers(),
+      const [memberRows, assignmentRows, memberRowsForAssignments, links] = await Promise.all([
+        workspaceApi.listMembers(), workspaceApi.listAssignments(), workspaceApi.listAssignmentMembers(), workspaceApi.listMemberAccountLinks(),
       ]);
       setMembers(memberRows); setAssignments(assignmentRows); setAssignmentMembers(memberRowsForAssignments);
+      setLinkedMemberIds(links.map(link => link.member_id));
       setReviewDrafts(Object.fromEntries(memberRowsForAssignments.map(row => [row.id, { status: row.status, progress: row.progress, feedback: row.admin_feedback || '' }])));
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to load assignments.'); }
     finally { setLoading(false); }

@@ -1,212 +1,70 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
-import {
-  AnimatedButton,
-  AnimatedCard,
-  AnimatedCounter,
-  RevealSection,
-} from '../../components/ui/MotionPrimitives';
-import { staggerContainer, fadeUp } from '../../frontend/lib/animations';
-import {
-  Briefcase,
-  FolderGit2,
-  FileStack,
-  AlertCircle,
-  Clock,
-  CheckCircle2,
-} from 'lucide-react';
-import { mockAssignments, mockWorkingProjects } from '../../services/demo/data';
-import { StatusBadge } from '../../components/ui/StatusBadge';
+import { Link } from 'react-router-dom';
+import { Briefcase, FolderGit2, FileStack, ShieldCheck } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { AnimatedButton, AnimatedCard, RevealSection } from '../../components/ui/MotionPrimitives';
 
 export const MemberDashboard: React.FC = () => {
-  useApp();
-  const navigate = useNavigate();
-
-  const myAssignments = mockAssignments;
-  const myProjects = mockWorkingProjects;
-  const revisionsRequested = myProjects.filter((p) => p.status === 'changes_requested');
-  const activeAssignmentsCount = myAssignments.filter(
-    (item) => item.status !== 'completed' && item.status !== 'cancelled'
-  ).length;
-  const inReviewCount = myProjects.filter(
-    (item) => item.status === 'submitted' || item.status === 'under_review'
-  ).length;
-  const publishedCount = myProjects.filter((item) => item.status === 'published').length;
+  const { currentUser } = useAuth();
 
   return (
     <div className="space-y-8">
-      {/* Header Greeting */}
       <RevealSection className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--text)]">
-            Welcome to your workspace
+            Welcome{currentUser?.full_name ? `, ${currentUser.full_name.split(/\\s+/)[0]}` : ''} to your workspace
           </h1>
           <p className="text-xs text-[var(--text-muted)] mt-1">
-            Track your assigned work and use the built-in Image-to-PDF tool. Portfolio publishing is managed by the INSPIRE admin.
+            Your assigned work and portfolio status will appear here when the member assignment service is enabled.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <AnimatedButton
-            type="button"
-            onClick={() => navigate('/member/tools/image-to-pdf')}
-            className="inline-flex items-center gap-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition"
-          >
+        <Link to="/member/tools/image-to-pdf">
+          <AnimatedButton type="button" className="inline-flex items-center gap-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">
             <FileStack className="w-4 h-4" />
             <span>Open PDF Tool</span>
           </AnimatedButton>
-        </div>
+        </Link>
       </RevealSection>
 
-      {/* Revisions Highlight Banner */}
-      {revisionsRequested.length > 0 && (
-        <RevealSection className="p-4 rounded-2xl border border-amber-300 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
-              <AlertCircle className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs font-bold text-amber-900 dark:text-amber-200">
-                Action Required: Admin Requested Changes
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Workspace status">
+        {[
+          { label: 'Assigned Work', icon: Briefcase, description: 'Not connected yet' },
+          { label: 'Project Reviews', icon: FolderGit2, description: 'Not connected yet' },
+          { label: 'Account Access', icon: ShieldCheck, description: 'Authenticated' },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <AnimatedCard key={item.label} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3 shadow-sm">
+              <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span>{item.label}</span>
+                <Icon className="w-4 h-4 text-teal-600" />
               </div>
-              <div className="text-[11px] text-amber-800 dark:text-amber-300">
-                "{revisionsRequested[0].title}" requires adjustments before publication approval.
-              </div>
-            </div>
-          </div>
-          <Link
-            to={`/member/projects/${revisionsRequested[0].id}/edit`}
-            className="shrink-0 text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg transition"
-          >
-            View Feedback & Edit
-          </Link>
-        </RevealSection>
-      )}
+              <p className="text-sm font-semibold text-[var(--text)]">{item.description}</p>
+            </AnimatedCard>
+          );
+        })}
+      </section>
 
-      {/* KPI Stats Grid */}
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="show"
-        className="grid grid-cols-1 sm:grid-cols-3 gap-4"
-      >
-        <AnimatedCard
-          variants={fadeUp}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2 shadow-sm hover:border-teal-400/50 transition-colors"
-        >
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span>My Active Assignments</span>
-            <Briefcase className="w-4 h-4 text-teal-600" />
-          </div>
-          <div className="text-3xl font-extrabold text-[var(--text)]">
-            <AnimatedCounter end={activeAssignmentsCount} duration={1.1} />
-          </div>
-          <div className="text-[11px] text-teal-600 font-medium">Current assignments</div>
-        </AnimatedCard>
-
-        <AnimatedCard
-          variants={fadeUp}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2 shadow-sm hover:border-indigo-400/50 transition-colors"
-        >
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span>Submitted / In Review</span>
-            <Clock className="w-4 h-4 text-indigo-600" />
-          </div>
-          <div className="text-3xl font-extrabold text-[var(--text)]">
-            <AnimatedCounter end={inReviewCount} duration={1.1} />
-          </div>
-          <div className="text-[11px] text-indigo-600 font-medium">Awaiting review</div>
-        </AnimatedCard>
-
-        <AnimatedCard
-          variants={fadeUp}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2 shadow-sm hover:border-emerald-400/50 transition-colors"
-        >
-          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span>Approved & Published</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-          </div>
-          <div className="text-3xl font-extrabold text-[var(--text)]">
-            <AnimatedCounter end={publishedCount} duration={1.1} />
-          </div>
-          <div className="text-[11px] text-emerald-600 font-medium">Published projects</div>
-        </AnimatedCard>
-      </motion.div>
-
-      {/* Assignments and Projects lists */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <RevealSection className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
-            <h3 className="text-sm font-bold text-[var(--text)] flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-teal-600" />
-              My Assigned Work
-            </h3>
-            <Link to="/member/assignments" className="text-xs text-teal-600 hover:underline">
-              View all →
-            </Link>
-          </div>
-
-          <div className="space-y-3">
-            {myAssignments.length === 0 && (
-              <p className="text-xs text-[var(--text-muted)]">No assignments yet.</p>
-            )}
-            {myAssignments.slice(0, 2).map((asg) => (
-              <AnimatedCard
-                key={asg.id}
-                className="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/40 space-y-2"
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-[var(--text)]">{asg.title}</span>
-                  <StatusBadge status={asg.status} />
-                </div>
-                <p className="text-[11px] text-[var(--text-muted)] line-clamp-2">
-                  {asg.description}
-                </p>
-                <div className="pt-2 flex items-center justify-between text-[11px]">
-                  <span className="text-[var(--text-muted)]">Due Date: {asg.due_date}</span>
-                  <span className="font-semibold text-teal-600">Progress: {asg.progress}%</span>
-                </div>
-              </AnimatedCard>
-            ))}
-          </div>
+        <RevealSection className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-3">
+          <h2 className="text-sm font-bold text-[var(--text)] flex items-center gap-2">
+            <Briefcase className="w-4 h-4 text-teal-600" /> My Assigned Work
+          </h2>
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+            The admin assignment workflow is not connected to the database yet. No sample assignments are shown, so this area will only display verified work.
+          </p>
         </RevealSection>
 
-        <RevealSection className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
-            <h3 className="text-sm font-bold text-[var(--text)] flex items-center gap-2">
-              <FolderGit2 className="w-4 h-4 text-indigo-600" />
-              My Projects
-            </h3>
-            <Link to="/member/projects" className="text-xs text-indigo-600 hover:underline">
-              View all →
-            </Link>
-          </div>
-
-          <div className="space-y-3">
-            {myProjects.length === 0 && (
-              <p className="text-xs text-[var(--text-muted)]">
-                No projects have been assigned to your profile yet. Project creation and publishing are managed by the INSPIRE admin.
-              </p>
-            )}
-            {myProjects.map((proj) => (
-              <AnimatedCard
-                key={proj.id}
-                className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/40 flex items-center justify-between gap-3"
-              >
-                <div className="space-y-1 truncate">
-                  <div className="flex items-center gap-2">
-                    <StatusBadge status={proj.status} />
-                    <span className="text-xs font-bold text-[var(--text)] truncate">
-                      {proj.title}
-                    </span>
-                  </div>
-                  <div className="text-[10px] text-[var(--text-muted)]">Slug: {proj.slug}</div>
-                </div>
-                <span className="shrink-0 text-[10px] text-[var(--text-muted)]">Admin managed</span>
-              </AnimatedCard>
-            ))}
-          </div>
+        <RevealSection className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-3">
+          <h2 className="text-sm font-bold text-[var(--text)] flex items-center gap-2">
+            <FolderGit2 className="w-4 h-4 text-indigo-600" /> My Portfolio Projects
+          </h2>
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+            Projects are created, assigned to a team profile, and published by an INSPIRE admin. Your profile-linked project list will appear here after member account linking is implemented.
+          </p>
+          <Link to="/member/submissions" className="inline-flex text-xs font-semibold text-indigo-600 hover:underline">
+            View submission status
+          </Link>
         </RevealSection>
       </div>
     </div>

@@ -16,9 +16,16 @@ export const MemberAssignmentsPage: React.FC = () => {
     try {
       const data = await workspaceApi.listMyAssignments();
       setRows(data);
-      setDrafts(Object.fromEntries(data.map(row => [row.id, {
-        status: row.status, progress: row.progress, blocked_reason: row.blocked_reason || '', submission_note: row.submission_note || '',
-      }])));
+      setDrafts(current => {
+        const merged = { ...current };
+        data.forEach(row => {
+          if (!merged[row.id]) merged[row.id] = {
+            status: row.status, progress: row.progress,
+            blocked_reason: row.blocked_reason || '', submission_note: row.submission_note || '',
+          };
+        });
+        return merged;
+      });
       setError('');
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to load your assignments.'); }
     finally { setLoading(false); }

@@ -3,7 +3,7 @@ import { CalendarClock, Loader2, Plus, RefreshCw, Users } from 'lucide-react';
 import { workspaceApi, type AssignmentRow, type AssignmentMemberRow, type WorkspaceMember } from '../../lib/workspace';
 
 export const AdminAssignmentsPage: React.FC = () => {
-  const [members, setMembers] = useState<WorkspaceMember[]>([]);
+  const [members, setMembers] = useState<WorkspaceMember[]>([]);\n  const [linkedMemberIds, setLinkedMemberIds] = useState<string[]>([]);
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
   const [assignmentMembers, setAssignmentMembers] = useState<AssignmentMemberRow[]>([]);
   const [reviewDrafts, setReviewDrafts] = useState<Record<string, { status: string; progress: number; feedback: string }>>({});
@@ -52,7 +52,7 @@ export const AdminAssignmentsPage: React.FC = () => {
       });
       setTitle(''); setDescription(''); setInstructions(''); setPriority('medium');
       setStartDate(''); setDueDate(''); setHours(''); setSelected([]);
-      setSuccess('Assignment created and assigned. Member notifications have been queued automatically.');
+      setSuccess(selected.some(id => !linkedMemberIds.includes(id))\n        ? 'Assignment created. Linked members were notified; profiles without a login will receive assignment alerts after their account is linked.'\n        : 'Assignment created and assigned. Member notifications have been sent.');
       await load();
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to create assignment.'); }
     finally { setSaving(false); }
@@ -99,7 +99,7 @@ export const AdminAssignmentsPage: React.FC = () => {
           {members.length === 0 ? <p className="text-xs text-amber-300">Create team profiles before assigning work.</p> : <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {members.map(member => <label key={member.id} className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs text-slate-200">
               <input type="checkbox" checked={selected.includes(member.id)} onChange={e => setSelected(current => e.target.checked ? [...current, member.id] : current.filter(id => id !== member.id))}/>
-              <span className="min-w-0"><span className="block truncate font-semibold">{member.display_name}</span><span className="block text-[10px] text-slate-500">{member.title || 'Team member'}{member.is_published ? ' · Public profile' : ''}</span></span>
+              <span className="min-w-0"><span className="block truncate font-semibold">{member.display_name}</span><span className="block text-[10px] text-slate-500">{member.title || 'Team member'}{member.is_published ? ' · Public profile' : ''} · {linkedMemberIds.includes(member.id) ? 'Login linked' : 'Login not linked'}</span></span>
             </label>)}
           </div>}
         </div>

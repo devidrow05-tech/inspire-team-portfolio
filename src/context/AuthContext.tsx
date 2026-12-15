@@ -70,7 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     };
 
-    supabase.auth.getSession().then(({ data, error }) => {
+    supabase.auth.getSession().then(async ({ data, error }) => {
       if (error) console.error('Unable to restore Supabase session:', error.message);
       await applyUser(data.session?.user ?? null);
       if (mounted) setAuthLoading(false);

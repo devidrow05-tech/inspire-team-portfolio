@@ -20,6 +20,9 @@ import {
   ArrowLeft,
   Home,
   Mail,
+  ClipboardList,
+  BarChart3,
+  Activity,
   PanelLeftClose,
   PanelLeftOpen,
 } from 'lucide-react';
@@ -98,6 +101,14 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       items: [
         { label: 'Team Members', path: '/admin/members', icon: Users },
         { label: 'Portfolio Projects', path: '/admin/projects', icon: FolderArchive },
+      ],
+    },
+    {
+      title: 'WORKSPACE',
+      items: [
+        { label: 'Assignments', path: '/admin/assignments', icon: ClipboardList },
+        { label: 'Analytics', path: '/admin/analytics', icon: BarChart3 },
+        { label: 'Activity Log', path: '/admin/activity', icon: Activity },
       ],
     },
   ];

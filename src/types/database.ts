@@ -16,6 +16,7 @@ export interface Profile {
   id: string;
   email: string;
   full_name: string;
+  team_member_id?: string | null;
   role: UserRole;
   status: AccountStatus;
   must_change_password: boolean;

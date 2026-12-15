@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { SupabaseUser } from '../lib/supabase';
 import { supabase } from '../lib/supabase';
+import { workspaceApi } from '../lib/workspace';
 import type { Profile, UserRole } from '../types/database';
 
 type AppRole = UserRole | 'visitor';
@@ -18,30 +19,26 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-function profileFromUser(user: SupabaseUser): Profile | null {
+async function profileFromUser(user: SupabaseUser): Promise<Profile | null> {
   const role = user.app_metadata?.role;
   if (role !== 'admin' && role !== 'member') return null;
-
-  const fullNameMeta = user.user_metadata?.full_name;
-  const fullName =
-    typeof fullNameMeta === 'string' && fullNameMeta.trim()
-      ? fullNameMeta
-      : (user.email ?? 'Inspire Team User');
-
   const now = new Date().toISOString();
+  let fullNameMeta = user.user_metadata?.full_name;
+  let teamMemberId: string | null = null;
+  if (role === 'member') {
+    const linkedMember = await workspaceApi.getLinkedMember(user.id);
+    if (!linkedMember) return null;
+    fullNameMeta = linkedMember.display_name;
+    teamMemberId = linkedMember.id;
+  }
+  const fullName = typeof fullNameMeta === 'string' && fullNameMeta.trim()
+    ? fullNameMeta : (user.email ?? 'INSPIRE Team User');
   return {
-    id: user.id,
-    email: user.email ?? '',
-    full_name: fullName,
-    role,
-    status: 'active',
-    must_change_password: false,
-    preferred_language: 'en',
-    preferred_theme: 'system',
-    notification_prefs: {},
-    last_login_at: now,
-    created_at: user.created_at ?? now,
-    updated_at: now,
+    id: user.id, email: user.email ?? '', full_name: fullName, role,
+    status: 'active', must_change_password: false, preferred_language: 'en',
+    preferred_theme: 'system', notification_prefs: {}, last_login_at: now,
+    created_at: user.created_at ?? now, updated_at: now,
+    ...(teamMemberId ? { team_member_id: teamMemberId } : {}),
   };
 }
 
@@ -55,21 +52,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     let mounted = true;
 
-    const applyUser = (user: SupabaseUser | null) => {
-      if (!mounted) return;
-      const profile = user ? profileFromUser(user) : null;
-      setCurrentUser(profile);
-      setRole(profile?.role ?? 'visitor');
+    let applySequence = 0;
+    const applyUser = async (user: SupabaseUser | null) => {
+      const sequence = ++applySequence;
+      if (!user) {
+        if (mounted && sequence === applySequence) { setCurrentUser(null); setRole('visitor'); }
+        return;
+      }
+      try {
+        const profile = await profileFromUser(user);
+        if (!mounted || sequence !== applySequence) return;
+        setCurrentUser(profile);
+        setRole(profile?.role ?? 'visitor');
+      } catch (error) {
+        console.error('Unable to load linked member profile:', error);
+        if (mounted && sequence === applySequence) { setCurrentUser(null); setRole('visitor'); }
+      }
     };
 
     supabase.auth.getSession().then(({ data, error }) => {
       if (error) console.error('Unable to restore Supabase session:', error.message);
-      applyUser(data.session?.user ?? null);
+      await applyUser(data.session?.user ?? null);
       if (mounted) setAuthLoading(false);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      applyUser(session?.user ?? null);
+      void applyUser(session?.user ?? null);
       if (mounted) setAuthLoading(false);
     });
 
@@ -101,7 +109,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return { success: false, error: error?.message || 'Invalid email or password.' };
     }
 
-    const profile = profileFromUser(data.user);
+    let profile: Profile | null = null;
+    try { profile = await profileFromUser(data.user); } catch (error) {
+      console.error('Unable to load linked member profile:', error);
+    }
     if (!profile || profile.role !== requiredRole) {
       await supabase.auth.signOut();
       setCurrentUser(null);
@@ -110,7 +121,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         success: false,
         error: requiredRole === 'admin'
           ? 'This account is not authorized as an admin. Contact the Super Admin.'
-          : 'This account is not registered as a team member.',
+          : 'This account is not linked to an INSPIRE team profile. Ask the admin to link it from Team Members.',
       };
     }
 

@@ -147,8 +147,6 @@ export function subscribeToTableChanges(
   let reconnect: ReturnType<typeof setTimeout> | undefined;
   let stopped = false;
   let ref = 1;
-  const { data } = { data: null as null };
-  void data;
 
   const connect = async () => {
     if (stopped || !baseUrl || typeof WebSocket === 'undefined') return;

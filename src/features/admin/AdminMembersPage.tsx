@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Loader2, Plus, RefreshCw, Users, Eye, EyeOff, ImagePlus, UserRound, Link as LinkIcon } from 'lucide-react';
-import { portfolioApi, type TeamMember } from '../../lib/portfolio';\nimport { workspaceApi, type MemberAccountLink } from '../../lib/workspace';
+import { portfolioApi, type TeamMember } from '../../lib/portfolio';
+import { workspaceApi, type MemberAccountLink } from '../../lib/workspace';
 
 const slugify = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const validImageUrl = (value: string) => {
@@ -9,7 +10,10 @@ const validImageUrl = (value: string) => {
 };
 
 export const AdminMembersPage: React.FC = () => {
-  const [members, setMembers] = useState<TeamMember[]>([]);\n  const [accountLinks, setAccountLinks] = useState<MemberAccountLink[]>([]);\n  const [accountEmails, setAccountEmails] = useState<Record<string, string>>({});\n  const [linkingMemberId, setLinkingMemberId] = useState('');
+  const [members, setMembers] = useState<TeamMember[]>([]);
+  const [accountLinks, setAccountLinks] = useState<MemberAccountLink[]>([]);
+  const [accountEmails, setAccountEmails] = useState<Record<string, string>>({});
+  const [linkingMemberId, setLinkingMemberId] = useState('');
   const [name, setName] = useState('');
   const [title, setTitle] = useState('');
   const [bio, setBio] = useState('');

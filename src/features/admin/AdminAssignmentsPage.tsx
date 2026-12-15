@@ -6,6 +6,8 @@ export const AdminAssignmentsPage: React.FC = () => {
   const [members, setMembers] = useState<WorkspaceMember[]>([]);
   const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
   const [assignmentMembers, setAssignmentMembers] = useState<AssignmentMemberRow[]>([]);
+  const [reviewDrafts, setReviewDrafts] = useState<Record<string, { status: string; progress: number; feedback: string }>>({});
+  const [savingReviewId, setSavingReviewId] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [instructions, setInstructions] = useState('');
@@ -26,6 +28,7 @@ export const AdminAssignmentsPage: React.FC = () => {
         workspaceApi.listMembers(), workspaceApi.listAssignments(), workspaceApi.listAssignmentMembers(),
       ]);
       setMembers(memberRows); setAssignments(assignmentRows); setAssignmentMembers(memberRowsForAssignments);
+      setReviewDrafts(Object.fromEntries(memberRowsForAssignments.map(row => [row.id, { status: row.status, progress: row.progress, feedback: row.admin_feedback || '' }])));
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to load assignments.'); }
     finally { setLoading(false); }
   }, []);
@@ -56,6 +59,20 @@ export const AdminAssignmentsPage: React.FC = () => {
   };
 
   const statusLabel = (status: string) => status.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+  const saveReview = async (row: AssignmentMemberRow) => {
+    const draft = reviewDrafts[row.id];
+    if (!draft) return;
+    setSavingReviewId(row.id); setError(''); setSuccess('');
+    try {
+      await workspaceApi.updateAssignmentMemberAdmin(row.id, {
+        status: draft.status, progress: draft.progress, admin_feedback: draft.feedback.trim() || null,
+      });
+      setSuccess('Assignment review saved. The member will receive a notification.');
+      await load();
+    } catch (err) { setError(err instanceof Error ? err.message : 'Unable to save assignment review.'); }
+    finally { setSavingReviewId(''); }
+  };
 
   return (
     <div className="space-y-6">
@@ -101,12 +118,19 @@ export const AdminAssignmentsPage: React.FC = () => {
               </div>
               <div className="flex flex-wrap gap-3 text-[10px] text-slate-400"><span className="inline-flex items-center gap-1"><CalendarClock className="h-3.5 w-3.5"/>{assignment.due_date ? `Due ${assignment.due_date}` : 'No due date'}</span><span>{assigned.length} member(s) assigned</span></div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                {assigned.map(row => <div key={row.id} className="rounded-xl bg-slate-950 p-3">
-                  <div className="flex justify-between gap-2 text-xs"><span className="truncate font-semibold text-slate-200">{row.team_members?.display_name || 'Team member'}</span><span className="text-indigo-300">{row.progress}%</span></div>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-teal-400" style={{ width: `${row.progress}%` }}/></div>
-                  <div className="mt-2 text-[10px] text-slate-500">{statusLabel(row.status)}</div>
-                  {row.submission_note && <p className="mt-1 text-[10px] text-slate-400">{row.submission_note}</p>}
-                </div>)}
+                {assigned.map(row => {
+                  const draft = reviewDrafts[row.id] || { status: row.status, progress: row.progress, feedback: row.admin_feedback || '' };
+                  return <div key={row.id} className="rounded-xl bg-slate-950 p-3 space-y-2">
+                    <div className="flex justify-between gap-2 text-xs"><span className="truncate font-semibold text-slate-200">{row.team_members?.display_name || 'Team member'}</span><span className="text-indigo-300">{row.progress}%</span></div>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-teal-400" style={{ width: `${row.progress}%` }}/></div>
+                    <div className="text-[10px] text-slate-500">{statusLabel(row.status)}</div>
+                    {row.submission_note && <p className="rounded-lg bg-slate-900 p-2 text-[10px] text-slate-300">Member note: {row.submission_note}</p>}
+                    <label className="block text-[10px] text-slate-400">Review status<select value={draft.status} onChange={e => setReviewDrafts(current => ({...current,[row.id]:{...draft,status:e.target.value}}))} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-2 text-xs text-white"><option value="assigned">Assigned</option><option value="accepted">Accepted</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="submitted_for_review">Submitted for review</option><option value="revision_requested">Revision requested</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
+                    <label className="block text-[10px] text-slate-400">Progress: {draft.progress}%<input type="range" min="0" max="100" step="5" value={draft.progress} onChange={e => setReviewDrafts(current => ({...current,[row.id]:{...draft,progress:Number(e.target.value)}}))} className="mt-1 w-full"/></label>
+                    <label className="block text-[10px] text-slate-400">Feedback to member<textarea rows={2} value={draft.feedback} onChange={e => setReviewDrafts(current => ({...current,[row.id]:{...draft,feedback:e.target.value}}))} className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-2 text-xs text-white" placeholder="Add review notes…"/></label>
+                    <button type="button" disabled={savingReviewId === row.id} onClick={() => void saveReview(row)} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-[10px] font-bold text-white disabled:opacity-50">{savingReviewId === row.id ? 'Saving…' : 'Save review'}</button>
+                  </div>;
+                })}
               </div>
             </article>;
           })}

@@ -726,3 +726,58 @@ body:has(.admin-app-shell) #root,
     gap: 2rem;
   }
 }
+
+
+/* Final contrast corrections: keep text readable on banners, badges and action surfaces. */
+/* These branded banners use dark gradient backgrounds in both website themes. */
+.public-site :is(.inspire-premium-banner,.inspire-hero-showcase,.inspire-projects-banner,.inspire-about-banner,.inspire-contact-banner) {
+  color: #f8fafc !important;
+}
+.public-site :is(.inspire-premium-banner,.inspire-hero-showcase,.inspire-projects-banner,.inspire-about-banner,.inspire-contact-banner)
+  :is(h1,h2,h3,h4,h5,h6,p,li,label,small,span,strong,em,a:not([class*="bg-"]),svg) {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc;
+}
+.public-site :is(.inspire-premium-banner,.inspire-hero-showcase,.inspire-projects-banner,.inspire-about-banner,.inspire-contact-banner)
+  :is(.text-slate-300,.text-slate-400,.text-gray-300,.text-gray-400,.text-white\/70,.text-white\/60) {
+  color: #dbe5f5 !important;
+  -webkit-text-fill-color: #dbe5f5;
+}
+/* Keep intentional gradient headline lettering visible rather than overriding its fill. */
+.public-site .inspire-banner-gradient {
+  background: linear-gradient(90deg,#c4b5fd 0%,#67e8f9 55%,#ffffff 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+/* Light content cards always use dark readable copy, including when the site is in dark mode. */
+html.dark .public-site :is(.bg-white,.bg-gray-50,.bg-slate-50,.bg-zinc-50,.bg-neutral-50,.bg-gray-100,.bg-slate-100,.bg-zinc-100,.bg-neutral-100)
+  :is(.text-gray-400,.text-gray-500,.text-gray-600,.text-slate-400,.text-slate-500,.text-slate-600,.text-zinc-400,.text-zinc-500,.text-neutral-400) {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+/* Coloured public call-to-action buttons need white labels, not inherited dark text. */
+.public-site :is(.bg-indigo-600,.bg-indigo-700,.bg-violet-600,.bg-violet-700,.bg-teal-600,.bg-teal-700,.bg-cyan-600,.bg-sky-600,.bg-blue-600)
+  :is(span,strong,small,svg) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* Admin workspace is intentionally light: dark copy on white panels, white copy on vivid buttons. */
+.admin-app-shell > div.flex > main :is(.bg-indigo-600,.bg-indigo-700,.bg-violet-600,.bg-violet-700,.bg-teal-600,.bg-teal-700,.bg-cyan-600,.bg-sky-600,.bg-blue-600,.bg-emerald-600,.bg-green-600,.bg-red-600,.bg-rose-600,.bg-amber-600)
+  :is(.text-white,.text-slate-50,.text-slate-100,span,strong,small,svg) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* Ensure admin status pills with saturated backgrounds remain legible. */
+.admin-app-shell > div.flex > main :is([class*="bg-emerald-"],[class*="bg-green-"],[class*="bg-red-"],[class*="bg-rose-"],[class*="bg-amber-"],[class*="bg-orange-"],[class*="bg-blue-"],[class*="bg-cyan-"],[class*="bg-teal-"],[class*="bg-violet-"],[class*="bg-purple-"])
+  :is(span,strong,small) {
+  color: inherit;
+}
+/* Do not let broad light-canvas text rules darken text inside the admin's dark navigation. */
+.admin-app-shell :is(aside,.fixed .relative.w-64) :is(h1,h2,h3,h4,p,span,a,small,strong,button) {
+  color: #e8ecf6;
+}
+.admin-app-shell :is(aside,.fixed .relative.w-64) :is(.text-slate-400,.text-slate-500,.text-gray-400,.text-gray-500) {
+  color: #a5afc5 !important;
+}
